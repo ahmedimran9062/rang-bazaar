@@ -26,7 +26,7 @@ A responsive multi-vendor E-Commerce Dashboard built with React. Buyers can brow
 The project folder is `rang-bazaar-react` and the work lives on the `rang-bazaar` branch.
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/ahmedimran9062/rang-bazaar
 cd rang-bazaar-react
 git checkout rang-bazaar
 npm install

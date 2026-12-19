@@ -5,15 +5,15 @@
 }
 
 .brandPanel {
-  position: relative;
-  height: auto;
+  display: flex;
+  flex-direction: column;
   background: var(--green);
   color: var(--white);
 }
 
 .brandInner {
-  border: 1px solid black;
   display: flex;
+  flex: 1;
   flex-direction: column;
   align-items: center;
   justify-content: center;
