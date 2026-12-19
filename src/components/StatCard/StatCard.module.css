@@ -1,0 +1,29 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+}
+
+.value {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: var(--fs-xl);
+  font-weight: 700;
+}
+
+.amber {
+  background: #fdebc8;
+}
+
+.pink {
+  background: #f9d5e3;
+}
+
+.green {
+  background: #d9efe2;
+}
+
+.blue {
+  background: #dce9f8;
+}

@@ -1,0 +1,36 @@
+.footer {
+  background: var(--green);
+  color: #ddede5;
+  margin-top: var(--space-12);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-6);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-6);
+}
+
+.brand {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 700;
+  font-size: var(--fs-xl);
+}
+
+.tagline {
+  font-size: var(--fs-sm);
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+}
+
+.links a {
+  color: #ddede5;
+}

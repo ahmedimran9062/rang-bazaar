@@ -1,0 +1,109 @@
+.topbar {
+  position: relative;
+  background: var(--green);
+  color: var(--white);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-6);
+}
+
+.brand {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 700;
+  font-size: var(--fs-xl);
+  color: var(--white);
+  text-decoration: none;
+}
+
+.menuBtn {
+  display: none;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.nav a,
+.nav .logout {
+  display: inline-flex;
+  align-items: center;
+  height: var(--control);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius);
+  color: var(--white);
+  text-decoration: none;
+  font: inherit;
+}
+
+.nav .active {
+  background: #1f6a53;
+}
+
+.nav .signup {
+  background: var(--amber);
+  color: var(--ink);
+  padding: 0 var(--space-4);
+  font-weight: 600;
+}
+
+.nav .logout {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.nav .logout:hover {
+  text-decoration: underline;
+  opacity: 0.85;
+}
+
+@media (max-width: 768px) {
+  .inner {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .menuBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: none;
+    color: var(--white);
+    font-size: var(--fs-xl);
+    cursor: pointer;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .nav.open {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    padding: var(--space-3) var(--space-4) var(--space-4);
+    background: var(--green);
+    border-top: 1px solid #1f6a53;
+  }
+
+  .nav.open a,
+  .nav.open .logout {
+    width: 100%;
+  }
+}

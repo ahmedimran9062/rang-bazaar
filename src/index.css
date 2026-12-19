@@ -1,0 +1,85 @@
+/* Global styles: colour, spacing and font-size variables, plus a tiny reset.
+   rem is used for spacing and font sizes only. Widths, heights and radii use px. */
+
+:root {
+  --green: #0f4c3a;
+  --green-light: #e6f0eb;
+  --green-line: #d5e2db;
+  --amber: #f5a623;
+  --pink: #c2185b;
+  --pink-dark: #a3134c;
+  --page: #f3f7f4;
+  --ink: #14261f;
+  --ink-soft: #4f625a;
+  --border: #9db5aa;
+  --white: #ffffff;
+  --error: #b00020;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.625rem;
+  --fs-2xl: 2.125rem;
+  --fs-3xl: 4rem;
+
+  --radius: 10px;
+  --radius-lg: 14px;
+  --control: 44px;
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Figtree", sans-serif;
+  font-size: var(--fs-base);
+  background: var(--page);
+  color: var(--ink);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 700;
+  font-size: var(--fs-2xl);
+}
+
+h2 {
+  font-size: var(--fs-lg);
+}
+
+h3 {
+  font-size: var(--fs-md);
+}
+
+a {
+  color: var(--pink-dark);
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: var(--fs-xl);
+  }
+}
