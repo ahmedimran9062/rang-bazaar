@@ -1,0 +1,15 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 64 64"
+  width="64"
+  height="64"
+  role="img"
+  aria-label="Rang Bazaar icon"
+>
+  <rect width="64" height="64" rx="16" fill="#0F4C3A" />
+  <polygon points="17,14 24.5,14 21,34 10,34" fill="#F5A623" />
+  <polygon points="24.5,14 32,14 32,34 21,34" fill="#C2185B" />
+  <polygon points="32,14 39.5,14 43,34 32,34" fill="#F5A623" />
+  <polygon points="39.5,14 47,14 54,34 43,34" fill="#C2185B" />
+  <rect x="14" y="40" width="36" height="6" rx="3" fill="#FFFFFF" />
+</svg>

@@ -1,0 +1,60 @@
+.page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+.brandPanel {
+  display: flex;
+  flex-direction: column;
+  background: var(--green);
+  color: var(--white);
+}
+
+.brandInner {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-12) var(--space-8);
+}
+
+.brand {
+  display: flex;
+}
+.brand svg {
+  height: 10rem;
+  width: auto;
+}
+
+.tagline {
+  font-size: var(--fs-lg);
+  color: var(--on-green-soft);
+}
+
+.formPanel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) var(--space-6);
+}
+
+.brand:hover {
+  color: var(--white);
+}
+
+.formBox {
+  width: 100%;
+  max-width: 420px;
+}
+
+@media (max-width: 768px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+
+  .brandInner {
+    padding: var(--space-6) var(--space-4);
+  }
+}

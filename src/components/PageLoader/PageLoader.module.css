@@ -1,0 +1,20 @@
+.loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40vh;
+  color: var(--green);
+  /* wait a moment before showing, so quick loads never flash a spinner */
+  opacity: 0;
+  animation: fade-in var(--dur) ease 150ms forwards;
+}
+
+.full {
+  min-height: 100vh;
+}
+
+@keyframes fade-in {
+  to {
+    opacity: 1;
+  }
+}

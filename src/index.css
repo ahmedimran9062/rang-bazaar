@@ -1,0 +1,248 @@
+/* Global styles: colour, spacing, type, motion and shadow tokens, plus a small reset
+   and the parts of the browser the design does not draw by itself (focus, selection, scrollbars).
+   rem is used for spacing and font sizes only. Widths, heights and radii use px. */
+
+:root {
+  --green: #0f4c3a;
+  --green-hover: #135c47;
+  --green-active: #0b3a2c;
+  --green-light: #e6f0eb;
+  --green-line: #d5e2db;
+  --amber: #f5a623;
+  --amber-hover: #e49512;
+  --pink: #c2185b;
+  --pink-hover: #ab1450;
+  --pink-active: #8f0f42;
+  --pink-dark: #a3134c;
+  --pink-light: #fbe6ef;
+  --page: #f3f7f4;
+  --ink: #14261f;
+  --ink-soft: #4f625a;
+  --border: #9db5aa;
+  --white: #ffffff;
+  --error: #b00020;
+  --success: #0f6b3d;
+
+  /* colour on the green bars (top bar, sidebar, footer) */
+  --on-green: #ffffff;
+  --on-green-soft: #cfe5da;
+  --green-raise: rgba(255, 255, 255, 0.12);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.625rem;
+  --fs-2xl: 2.125rem;
+  --fs-3xl: 4rem;
+
+  --radius: 10px;
+  --radius-lg: 14px;
+  --control: 44px;
+  --control-sm: 36px;
+
+  /* one soft shadow scale, used everywhere */
+  --shadow-sm: 0 1px 2px rgba(15, 76, 58, 0.08), 0 1px 1px rgba(15, 76, 58, 0.04);
+  --shadow-md: 0 6px 18px -6px rgba(15, 76, 58, 0.22), 0 2px 4px rgba(15, 76, 58, 0.06);
+  --shadow-lg: 0 24px 48px -16px rgba(15, 38, 31, 0.35), 0 4px 10px rgba(15, 38, 31, 0.08);
+
+  /* motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --dur-slow: 320ms;
+
+  --focus: #0f4c3a;
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Figtree", sans-serif;
+  font-size: var(--fs-base);
+  line-height: 1.5;
+  background: var(--page);
+  color: var(--ink);
+  caret-color: var(--pink);
+  accent-color: var(--pink);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  line-height: 1.2;
+}
+
+h1 {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 700;
+  font-size: var(--fs-2xl);
+}
+
+h2 {
+  font-size: var(--fs-lg);
+}
+
+h3 {
+  font-size: var(--fs-md);
+}
+
+a {
+  color: var(--pink-dark);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--pink-active);
+}
+
+button {
+  font: inherit;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+/* ----- parts of the browser we theme ----- */
+
+::selection {
+  background: var(--amber);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* on the dark green bars the ring switches to amber so it stays visible */
+.on-green {
+  --focus: var(--amber);
+}
+
+html {
+  scrollbar-color: #8fb0a2 transparent;
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #8fb0a2;
+  border-radius: 99px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+table,
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -100px;
+  z-index: 300;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 600;
+  text-decoration: none;
+  transition: top var(--dur-fast) ease;
+}
+
+.skip-link:focus {
+  top: var(--space-3);
+  color: var(--white);
+}
+
+main:focus {
+  outline: none;
+}
+
+/* shared keyframes */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: var(--fs-xl);
+  }
+}
+
+/* People who ask their system for less motion get no movement, only instant colour/state changes */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

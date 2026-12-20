@@ -1,0 +1,95 @@
+/* One look for every menu on a green bar: the top bar, the dashboard sidebar and the mobile menus.
+   .link = a menu item, .active = the page you are on, .cta = the one highlighted action, .logout = log out */
+
+.link,
+.logout {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--control);
+  padding: 0 var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--on-green);
+  font: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .link:hover,
+  .logout:hover {
+    background: var(--green-raise);
+    color: var(--on-green);
+  }
+}
+
+.link:active,
+.logout:active {
+  transform: scale(0.97);
+}
+
+.link.active {
+  background: var(--amber);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.link.cta {
+  background: var(--pink);
+  color: var(--white);
+  font-weight: 600;
+  padding: 0 var(--space-4);
+}
+
+@media (hover: hover) {
+  .link.cta:hover {
+    background: var(--pink-hover);
+    color: var(--white);
+  }
+}
+
+.link.cta.active {
+  background: var(--amber);
+  color: var(--ink);
+}
+
+.link.outlined {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 99px;
+  background: var(--amber);
+  color: var(--ink);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  animation: pop 0.3s var(--ease-out);
+}
+
+.active .count {
+  background: var(--ink);
+  color: var(--white);
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+  }
+  100% {
+    transform: scale(1);
+  }
+}

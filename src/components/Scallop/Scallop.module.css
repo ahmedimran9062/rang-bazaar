@@ -1,0 +1,6 @@
+.scallop {
+  height: 20px;
+  background:
+    radial-gradient(circle at 20px 0, var(--amber) 19.5px, transparent 20px) 0 0 / 80px 20px repeat-x,
+    radial-gradient(circle at 20px 0, var(--pink) 19.5px, transparent 20px) 40px 0 / 80px 20px repeat-x;
+}

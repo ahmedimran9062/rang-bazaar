@@ -1,0 +1,75 @@
+.topbar {
+  position: relative;
+  z-index: 30;
+  background: var(--green);
+  color: var(--on-green);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-6);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+}
+.brand svg {
+  height: 36px;
+  width: auto;
+}
+
+.menuBtn {
+  display: none;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.mobileNav {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-1);
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  background: var(--green);
+  border-top: 1px solid var(--green-raise);
+  box-shadow: var(--shadow-lg);
+}
+
+@media (max-width: 768px) {
+  .inner {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .menuBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: var(--radius);
+    background: none;
+    color: var(--white);
+    cursor: pointer;
+    transition: background-color var(--dur-fast) ease;
+  }
+
+  .menuBtn:hover {
+    background: var(--green-raise);
+  }
+}

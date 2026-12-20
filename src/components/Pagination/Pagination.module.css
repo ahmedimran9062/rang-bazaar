@@ -1,0 +1,60 @@
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.pager button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: var(--control);
+  height: var(--control);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .pager button:hover:not(:disabled):not(.current) {
+    background: var(--green-light);
+    border-color: var(--green);
+  }
+}
+
+.pager button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.pager .current {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--white);
+  font-weight: 600;
+}
+
+.pager button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* the Next arrow is the Previous arrow turned around */
+.next svg {
+  transform: scaleX(-1);
+}
+
+@media (max-width: 480px) {
+  .stepText {
+    display: none;
+  }
+}

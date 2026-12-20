@@ -1,0 +1,91 @@
+.shell {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: 100vh;
+}
+
+.main {
+  min-width: 0;
+  padding: var(--space-8) var(--space-6);
+}
+
+.mobileBar {
+  display: none;
+}
+
+/* mobile-only element, hidden on desktop */
+
+.overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: rgba(15, 38, 31, 0.55);
+  z-index: 10;
+}
+
+@media (max-width: 768px) {
+  .shell {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .main {
+    flex: 1;
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .mobileBar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    background: var(--green);
+    color: var(--white);
+  }
+
+  .menuBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: var(--radius);
+    background: none;
+    color: var(--white);
+    cursor: pointer;
+    transition: background-color var(--dur-fast) ease;
+  }
+
+  .menuBtn:hover {
+    background: var(--green-raise);
+  }
+
+  .title {
+    flex: 1;
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 700;
+    font-size: var(--fs-lg);
+  }
+
+  .storeLink {
+    display: inline-flex;
+    align-items: center;
+    height: var(--control);
+    padding: 0 var(--space-3);
+    border-radius: var(--radius);
+    background: var(--amber);
+    color: var(--ink);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color var(--dur-fast) ease;
+  }
+
+  .storeLink:hover {
+    background: var(--amber-hover);
+    color: var(--ink);
+  }
+}

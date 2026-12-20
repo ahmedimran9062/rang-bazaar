@@ -1,0 +1,159 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.label {
+  font-weight: 600;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  height: 48px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 400;
+  background: var(--white);
+  color: var(--ink);
+  transition:
+    border-color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease,
+    background-color var(--dur-fast) ease;
+}
+
+.field textarea {
+  height: auto;
+  min-height: 96px;
+  padding: var(--space-3) var(--space-4);
+  resize: vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #6b7d75;
+}
+
+@media (hover: hover) {
+  .field input:hover:not(:disabled):not(:read-only),
+  .field select:hover:not(:disabled),
+  .field textarea:hover:not(:disabled):not(:read-only) {
+    border-color: var(--green);
+  }
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(15, 76, 58, 0.22);
+}
+
+.field input:read-only,
+.field textarea:read-only {
+  background: var(--green-light);
+  color: var(--ink-soft);
+  cursor: default;
+}
+
+.field input:disabled,
+.field select:disabled,
+.field textarea:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* select: our own arrow, same height as every other control */
+.select select {
+  appearance: none;
+  padding-right: var(--space-10);
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%234f625a' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+}
+
+.wide {
+  grid-column: span 2;
+}
+
+.hint {
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+}
+
+.hasError input,
+.hasError select,
+.hasError textarea {
+  border-color: var(--error);
+  background-color: #fff8f8;
+}
+
+.hasError input:focus,
+.hasError select:focus,
+.hasError textarea:focus {
+  border-color: var(--error);
+  box-shadow: 0 0 0 3px rgba(176, 0, 32, 0.2);
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--error);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  animation: error-in var(--dur) var(--ease-out) both;
+}
+
+@keyframes error-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.passwordWrap {
+  position: relative;
+}
+
+.passwordWrap input {
+  padding-right: 52px;
+}
+
+.toggle {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+
+.toggle:hover {
+  color: var(--ink);
+  background: var(--green-light);
+}
+
+@media (max-width: 768px) {
+  .wide {
+    grid-column: auto;
+  }
+}
